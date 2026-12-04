@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: Ultimate_Archer_CelestialBarrage
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000004, type: 3}
+  ultimateId: archer_celestial_barrage
+  ultimateName: Celestial Barrage
+  description: Fires an orbital starlight volley and grants +25% Critical Rate.
+  requiredEnergy: 100
+  cooldownSeconds: 26
+  animationTrigger: Ultimate
+  usesMagicScaling: 0
+  baseDamageValue: 560
+  damageScalingMultiplier: 2.8
+  effectRadius: 8
+  auraDurationSeconds: 7

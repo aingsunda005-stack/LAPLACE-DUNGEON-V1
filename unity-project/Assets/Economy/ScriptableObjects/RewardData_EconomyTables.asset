@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000011, type: 3}
+  m_Name: RewardData_EconomyTables
+  treasureTables:
+  - tier: 0
+    minGold: 120
+    maxGold: 210
+    diamondChance: 0.12
+    minDiamond: 5
+    maxDiamond: 10
+    guaranteedItemId: con_crimson_potion
+    guaranteedItemQuantity: 2
+  - tier: 1
+    minGold: 260
+    maxGold: 420
+    diamondChance: 0.35
+    minDiamond: 8
+    maxDiamond: 18
+    guaranteedItemId: upg_forge_stone
+    guaranteedItemQuantity: 3
+  - tier: 3
+    minGold: 900
+    maxGold: 1350
+    diamondChance: 1
+    minDiamond: 30
+    maxDiamond: 55
+    guaranteedItemId: mat_abyssal_core
+    guaranteedItemQuantity: 1
+  - tier: 6
+    minGold: 1100
+    maxGold: 1650
+    diamondChance: 1
+    minDiamond: 40
+    maxDiamond: 75
+    guaranteedItemId: mat_abyssal_core
+    guaranteedItemQuantity: 2
+  dailyCalendar:
+  - day: 1
+    title: Day 1 Vanguard Stipend
+    goldAmount: 400
+    diamondAmount: 0
+    itemId: 
+    itemQuantity: 0
+    isRareEquipmentChest: 0
+  - day: 2
+    title: Day 2 Forge Pack
+    goldAmount: 600
+    diamondAmount: 0
+    itemId: upg_forge_stone
+    itemQuantity: 3
+    isRareEquipmentChest: 0
+  - day: 3
+    title: Day 3 Dungeon Ration
+    goldAmount: 0
+    diamondAmount: 0
+    itemId: con_crimson_potion
+    itemQuantity: 5
+    isRareEquipmentChest: 0
+  - day: 4
+    title: Day 4 Guild Treasury
+    goldAmount: 950
+    diamondAmount: 0
+    itemId: 
+    itemQuantity: 0
+    isRareEquipmentChest: 0
+  - day: 5
+    title: Day 5 Masterwork Materials
+    goldAmount: 0
+    diamondAmount: 0
+    itemId: upg_forge_stone
+    itemQuantity: 6
+    isRareEquipmentChest: 0
+  - day: 6
+    title: Day 6 Astral Blessing
+    goldAmount: 0
+    diamondAmount: 85
+    itemId: 
+    itemQuantity: 0
+    isRareEquipmentChest: 0
+  - day: 7
+    title: Day 7 Rare Equipment Chest
+    goldAmount: 1200
+    diamondAmount: 40
+    itemId: arm_valiant_cuirass
+    itemQuantity: 1
+    isRareEquipmentChest: 1
+  questRewards:
+  - questId: qst_crypt_purge
+    title: Purge of Crimson Crypt
+    goldReward: 850
+    diamondReward: 25
+    itemId: upg_forge_stone
+    itemQuantity: 4
+  - questId: qst_sovereign_fall
+    title: Fall of the Abyssal Sovereign
+    goldReward: 1600
+    diamondReward: 60
+    itemId: upg_protection_charm
+    itemQuantity: 2

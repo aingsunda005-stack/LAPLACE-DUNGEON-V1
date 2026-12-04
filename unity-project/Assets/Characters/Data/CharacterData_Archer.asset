@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterData_Archer
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000001, type: 3}
+  characterId: archer
+  characterName: Archer
+  characterClass: 2
+  characterDescription: Ranged Damage Dealer — High Physical Attack, high Critical Rate, agile mobility, balanced HP and Mana.
+  characterPrefab: {fileID: 100000, guid: f2000000000000000000000000000007, type: 3}
+  themeAccentColor: {r: 0.13, g: 0.77, b: 0.37, a: 1}
+  characterStats: {fileID: 11400000, guid: f2000000000000000000000000000011, type: 2}
+  characterSkills:
+  - {fileID: 11400000, guid: f2000000000000000000000000000023, type: 2}
+  - {fileID: 11400000, guid: f2000000000000000000000000000024, type: 2}
+  - {fileID: 11400000, guid: f2000000000000000000000000000025, type: 2}
+  ultimateSkill: {fileID: 11400000, guid: f2000000000000000000000000000031, type: 2}
+  animationData: {fileID: 11400000, guid: f2000000000000000000000000000015, type: 2}
+  animatorController: {fileID: 9100000, guid: f2000000000000000000000000000003, type: 2}

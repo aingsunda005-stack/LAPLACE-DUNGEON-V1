@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400001}
+  - component: {fileID: 65000001}
+  - component: {fileID: 20500001}
+  m_Layer: 0
+  m_Name: Room_Starting
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_GameObject: {fileID: 100000}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!65 &65000001
+BoxCollider:
+  m_GameObject: {fileID: 100000}
+  m_IsTrigger: 1
+  m_Size: {x: 12, y: 4, z: 12}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!205 &20500001
+LODGroup:
+  m_GameObject: {fileID: 100000}
+  m_FadeMode: 1
+  m_LODs:
+  - screenRelativeTransitionHeight: 0.4
+    renderers: []
+  - screenRelativeTransitionHeight: 0.1
+    renderers: []
+--- !u!114 &11400001
+MonoBehaviour:
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000005, type: 3}
+  roomId: room_start
+  roomDisplayName: Hall of Awakening
+  roomType: 0
+  lightingPreset: 0
+  checkpointId: cp_start

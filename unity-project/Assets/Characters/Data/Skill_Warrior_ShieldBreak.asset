@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: Skill_Warrior_ShieldBreak
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000003, type: 3}
+  skillId: warrior_shield_break
+  skillName: Shield Break
+  skillDescription: Forceful bash that shatters enemy guard and reduces Defense.
+  animationTrigger: Skill2
+  usesMagicScaling: 0
+  resourceType: 0
+  cooldownSeconds: 8
+  manaCost: 30
+  staminaCost: 15
+  baseDamageValue: 165
+  attackScalingMultiplier: 1.3
+  skillRange: 2.8
+  skillLevel: 1
+  unlockRequiredCharacterLevel: 1

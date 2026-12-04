@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: Skill_Warrior_HeavySlash
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000003, type: 3}
+  skillId: warrior_heavy_slash
+  skillName: Heavy Slash
+  skillDescription: Crushing overhead greatsword cleave dealing 155% Physical Attack.
+  animationTrigger: Skill1
+  usesMagicScaling: 0
+  resourceType: 0
+  cooldownSeconds: 5.5
+  manaCost: 24
+  staminaCost: 12
+  baseDamageValue: 185
+  attackScalingMultiplier: 1.55
+  skillRange: 3.2
+  skillLevel: 1
+  unlockRequiredCharacterLevel: 1

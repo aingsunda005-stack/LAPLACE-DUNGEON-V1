@@ -1,0 +1,442 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidPlayerId(playerId) {
+      return playerId is string && playerId.size() == 10 && playerId.matches('^[0-9]{10}$');
+    }
+
+    function isValidUsername(username) {
+      return username is string && username.size() >= 3 && username.size() <= 20 && username.matches('^[a-zA-Z0-9_\\.]+$');
+    }
+
+    function isValidNickname(nickname) {
+      return nickname is string && nickname.size() >= 3 && nickname.size() <= 20 && nickname.matches('^[a-zA-Z0-9_\\- ]+$');
+    }
+
+    function isValidAvatarUrl(url) {
+      return url is string && url.size() <= 512 && (url == '' || url.matches('^https://.*'));
+    }
+
+    function isValidUserAccountCreate(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'playerId', 'username', 'nickname', 'email',
+          'avatarUrl', 'avatarPresetId', 'accountLevel', 'accountExp',
+          'totalExp', 'emailVerified', 'registrationDate', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'playerId', 'username', 'nickname', 'email',
+          'avatarUrl', 'avatarPresetId', 'accountLevel', 'accountExp',
+          'totalExp', 'emailVerified', 'registrationDate', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && isValidUsername(data.username)
+        && isValidNickname(data.nickname)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && isValidAvatarUrl(data.avatarUrl)
+        && data.avatarPresetId is string && data.avatarPresetId.size() >= 1 && data.avatarPresetId.size() <= 64 && data.avatarPresetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.accountLevel is int && data.accountLevel == 1
+        && data.accountExp is int && data.accountExp == 0
+        && data.totalExp is int && data.totalExp == 0
+        && data.emailVerified is bool && data.emailVerified == false
+        && data.registrationDate == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserAccountUpdate(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'playerId', 'username', 'nickname', 'email',
+          'avatarUrl', 'avatarPresetId', 'accountLevel', 'accountExp',
+          'totalExp', 'emailVerified', 'registrationDate', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'playerId', 'username', 'nickname', 'email',
+          'avatarUrl', 'avatarPresetId', 'accountLevel', 'accountExp',
+          'totalExp', 'emailVerified', 'registrationDate', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.uid == existing().uid
+        && data.playerId == existing().playerId
+        && data.username == existing().username
+        && data.email == existing().email
+        && data.accountLevel == existing().accountLevel
+        && data.accountExp == existing().accountExp
+        && data.totalExp == existing().totalExp
+        && data.registrationDate == existing().registrationDate
+        && isValidNickname(data.nickname)
+        && isValidAvatarUrl(data.avatarUrl)
+        && data.avatarPresetId is string && data.avatarPresetId.size() >= 1 && data.avatarPresetId.size() <= 64 && data.avatarPresetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.emailVerified is bool
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserAccountCreate(incoming(), userId)
+        && existsAfter(/databases/$(database)/documents/playerIds/$(incoming().playerId))
+        && existsAfter(/databases/$(database)/documents/usernames/$(incoming().username.lower()))
+        && existsAfter(/databases/$(database)/documents/nicknames/$(incoming().nickname.lower()));
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserAccountUpdate(incoming(), userId)
+        && (
+          (isVerifiedUser() && incoming().emailVerified == true && incoming().diff(existing()).affectedKeys().hasOnly(['emailVerified', 'updatedAt']))
+          || (isVerifiedUser() && incoming().diff(existing()).affectedKeys().hasOnly(['nickname', 'updatedAt']) && existsAfter(/databases/$(database)/documents/nicknames/$(incoming().nickname.lower())))
+          || (isVerifiedUser() && incoming().diff(existing()).affectedKeys().hasOnly(['avatarUrl', 'avatarPresetId', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    function isValidCharacterClass(charId) {
+      return charId is string && charId in ['warrior', 'mage', 'archer', 'rogue'];
+    }
+
+    function isValidCharacterState(data, userId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll(['uid', 'playerId', 'selectedCharacterId', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'playerId', 'selectedCharacterId', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && isValidCharacterClass(data.selectedCharacterId)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidCharacterProgressCreate(data, userId, charId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll(['uid', 'playerId', 'characterId', 'level', 'exp', 'totalExp', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'playerId', 'characterId', 'level', 'exp', 'totalExp', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && data.characterId == charId
+        && isValidCharacterClass(data.characterId)
+        && data.level is int && data.level == 1
+        && data.exp is int && data.exp == 0
+        && data.totalExp is int && data.totalExp == 0
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/characterState/{docId} {
+      allow get: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if false;
+      allow create, update: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && isValidCharacterState(incoming(), userId);
+      allow delete: if false;
+    }
+
+    match /users/{userId}/characters/{characterId} {
+      allow get: if isValidId(userId)
+        && isValidCharacterClass(characterId)
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if isValidId(userId)
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && resource.data.uid == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isValidCharacterClass(characterId)
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && isValidCharacterProgressCreate(incoming(), userId, characterId);
+      allow update, delete: if false;
+    }
+
+    function isValidDungeonId(dungeonId) {
+      return dungeonId is string && dungeonId in ['crimson_crypt', 'sunken_sanctum'];
+    }
+
+    function isValidBoundedIdList(listData, maxLen) {
+      return listData is list
+        && listData.size() <= maxLen
+        && (listData.size() == 0 || (listData[0] is string && listData[0].size() >= 1 && listData[0].size() <= 64));
+    }
+
+    function isValidDungeonProgress(data, userId, dungeonId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll([
+          'uid', 'playerId', 'dungeonId', 'currentRoomId', 'lastCheckpointId',
+          'discoveredRoomIds', 'openedChestIds', 'discoveredSecretRoomIds',
+          'unlockedDoorIds', 'collectedKeys', 'completed', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'playerId', 'dungeonId', 'currentRoomId', 'lastCheckpointId',
+          'discoveredRoomIds', 'openedChestIds', 'discoveredSecretRoomIds',
+          'unlockedDoorIds', 'collectedKeys', 'completed', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && data.dungeonId == dungeonId
+        && isValidDungeonId(data.dungeonId)
+        && isValidId(data.currentRoomId)
+        && data.currentRoomId.size() <= 64
+        && isValidId(data.lastCheckpointId)
+        && data.lastCheckpointId.size() <= 64
+        && isValidBoundedIdList(data.discoveredRoomIds, 32)
+        && isValidBoundedIdList(data.openedChestIds, 32)
+        && isValidBoundedIdList(data.discoveredSecretRoomIds, 16)
+        && isValidBoundedIdList(data.unlockedDoorIds, 32)
+        && data.collectedKeys is int && data.collectedKeys >= 0 && data.collectedKeys <= 16
+        && data.completed is bool
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/dungeonProgress/{dungeonId} {
+      allow get: if isValidId(userId)
+        && isValidDungeonId(dungeonId)
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if isValidId(userId)
+        && isOwner(userId)
+        && resource.data.uid == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isValidDungeonId(dungeonId)
+        && isOwner(userId)
+        && isValidDungeonProgress(incoming(), userId, dungeonId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow update: if isValidId(userId)
+        && isValidDungeonId(dungeonId)
+        && isOwner(userId)
+        && isValidDungeonProgress(incoming(), userId, dungeonId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && incoming().uid == existing().uid
+        && incoming().playerId == existing().playerId
+        && incoming().dungeonId == existing().dungeonId
+        && (!existing().completed || incoming().completed == true)
+        && incoming().openedChestIds.size() >= existing().openedChestIds.size()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'currentRoomId', 'lastCheckpointId', 'discoveredRoomIds',
+          'openedChestIds', 'discoveredSecretRoomIds', 'unlockedDoorIds',
+          'collectedKeys', 'completed', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId)
+        && isValidDungeonId(dungeonId)
+        && isOwner(userId);
+    }
+
+    function isValidSkinIdOrEmpty(skinId) {
+      return skinId is string && skinId.size() <= 64 && (skinId == '' || skinId.matches('^[a-zA-Z0-9_\-]+$'));
+    }
+
+    function isValidInventoryLoadout(data, userId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll([
+          'uid', 'playerId', 'characterId', 'maxAccessorySlots',
+          'lockedItemIds', 'favoriteItemIds', 'appliedWeaponSkinId', 'appliedArmorSkinId', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'playerId', 'characterId', 'maxAccessorySlots',
+          'lockedItemIds', 'favoriteItemIds', 'appliedWeaponSkinId', 'appliedArmorSkinId', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && isValidCharacterClass(data.characterId)
+        && data.maxAccessorySlots is int && data.maxAccessorySlots >= 2 && data.maxAccessorySlots <= 5
+        && isValidBoundedIdList(data.lockedItemIds, 32)
+        && isValidBoundedIdList(data.favoriteItemIds, 32)
+        && isValidSkinIdOrEmpty(data.appliedWeaponSkinId)
+        && isValidSkinIdOrEmpty(data.appliedArmorSkinId)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInventoryLedgerCreate(data, userId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll(['uid', 'playerId', 'gold', 'capacity', 'itemCount', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'playerId', 'gold', 'capacity', 'itemCount', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && data.gold is int && data.gold == 1850
+        && data.capacity is int && data.capacity == 24
+        && data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 24
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/inventoryLoadout/{docId} {
+      allow get: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && isValidInventoryLoadout(incoming(), userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow update: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && isValidInventoryLoadout(incoming(), userId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && incoming().uid == existing().uid
+        && incoming().playerId == existing().playerId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'characterId', 'maxAccessorySlots', 'lockedItemIds', 'favoriteItemIds',
+          'appliedWeaponSkinId', 'appliedArmorSkinId', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /users/{userId}/inventoryLedger/{docId} {
+      allow get: if isValidId(userId)
+        && docId == 'summary'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && docId == 'summary'
+        && isOwner(userId)
+        && isValidInventoryLedgerCreate(incoming(), userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow update, delete: if false;
+    }
+
+    function isValidEconomyWalletCreate(data, userId) {
+      let parentUser = get(/databases/$(database)/documents/users/$(userId)).data;
+      return data.keys().hasAll(['uid', 'playerId', 'gold', 'diamond', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'playerId', 'gold', 'diamond', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidPlayerId(data.playerId)
+        && data.playerId == parentUser.playerId
+        && data.gold is int && data.gold == 1850
+        && data.diamond is int && data.diamond == 120
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/economyWallet/{docId} {
+      allow get: if isValidId(userId)
+        && docId == 'summary'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && docId == 'summary'
+        && isOwner(userId)
+        && isValidEconomyWalletCreate(incoming(), userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow update, delete: if false;
+    }
+
+    match /users/{userId}/dailyRewardProgress/{docId} {
+      allow get: if isValidId(userId)
+        && docId == 'active'
+        && isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId));
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{userId}/treasureClaims/{claimId} {
+      allow get, list: if isValidId(userId)
+        && isOwner(userId)
+        && resource.data.uid == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/shopTransactions/{txId} {
+      allow get, list: if isValidId(userId)
+        && isOwner(userId)
+        && resource.data.uid == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/transactionHistory/{txId} {
+      allow get, list: if isValidId(userId)
+        && isOwner(userId)
+        && resource.data.uid == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /usernames/{usernameLower} {
+      allow get: if usernameLower is string && usernameLower.size() >= 3 && usernameLower.size() <= 20;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && usernameLower is string && usernameLower.size() >= 3 && usernameLower.size() <= 20
+        && incoming().keys().hasAll(['uid', 'username', 'createdAt'])
+        && incoming().keys().hasOnly(['uid', 'username', 'createdAt'])
+        && incoming().uid == request.auth.uid
+        && isValidUsername(incoming().username)
+        && incoming().username.lower() == usernameLower
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/usernames/$(usernameLower));
+      allow update, delete: if false;
+    }
+
+    match /nicknames/{nicknameLower} {
+      allow get: if isSignedIn() && nicknameLower is string && nicknameLower.size() >= 3 && nicknameLower.size() <= 20;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && nicknameLower is string && nicknameLower.size() >= 3 && nicknameLower.size() <= 20
+        && incoming().keys().hasAll(['uid', 'nickname', 'createdAt'])
+        && incoming().keys().hasOnly(['uid', 'nickname', 'createdAt'])
+        && incoming().uid == request.auth.uid
+        && isValidNickname(incoming().nickname)
+        && incoming().nickname.lower() == nicknameLower
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/nicknames/$(nicknameLower));
+      allow delete: if isSignedIn()
+        && nicknameLower is string && nicknameLower.size() >= 3 && nicknameLower.size() <= 20
+        && existing().uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /playerIds/{playerId} {
+      allow get: if isSignedIn() && isValidPlayerId(playerId);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidPlayerId(playerId)
+        && incoming().keys().hasAll(['uid', 'playerId', 'createdAt'])
+        && incoming().keys().hasOnly(['uid', 'playerId', 'createdAt'])
+        && incoming().uid == request.auth.uid
+        && incoming().playerId == playerId
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/playerIds/$(playerId));
+      allow update, delete: if false;
+    }
+  }
+}

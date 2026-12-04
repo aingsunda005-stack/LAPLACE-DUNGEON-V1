@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: EconomySystemRig
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 100002}
+  - component: {fileID: 100003}
+  - component: {fileID: 100004}
+  - component: {fileID: 100005}
+  - component: {fileID: 100006}
+  - component: {fileID: 100007}
+  - component: {fileID: 100008}
+  - component: {fileID: 100009}
+  - component: {fileID: 100010}
+  - component: {fileID: 100011}
+  - component: {fileID: 100012}
+  - component: {fileID: 100013}
+  - component: {fileID: 100014}
+--- !u!4 &100002
+Transform:
+  m_GameObject: {fileID: 100001}
+--- !u!114 &100003
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000001, type: 3}
+  economyConfig: {fileID: 11400000, guid: faa00000000000000000000000000001, type: 2}
+  currencyManager: {fileID: 100004}
+  shopManager: {fileID: 100006}
+  purchaseManager: {fileID: 100007}
+  sellManager: {fileID: 100008}
+  treasureRewardManager: {fileID: 100009}
+  dailyRewardManager: {fileID: 100010}
+  questRewardManager: {fileID: 100011}
+  transactionManager: {fileID: 100012}
+  economyDatabase: {fileID: 100014}
+--- !u!114 &100004
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000004, type: 3}
+  goldConfig: {fileID: 11400000, guid: faa00000000000000000000000000002, type: 2}
+  diamondConfig: {fileID: 11400000, guid: faa00000000000000000000000000003, type: 2}
+  currencyStorage: {fileID: 100005}
+--- !u!114 &100005
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000006, type: 3}
+--- !u!114 &100006
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000009, type: 3}
+  registeredShops:
+  - {fileID: 11400000, guid: faa00000000000000000000000000006, type: 2}
+  - {fileID: 11400000, guid: faa00000000000000000000000000007, type: 2}
+  - {fileID: 11400000, guid: faa00000000000000000000000000008, type: 2}
+--- !u!114 &100007
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000c, type: 3}
+  economyDatabase: {fileID: 100014}
+  transactionManager: {fileID: 100012}
+--- !u!114 &100008
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000d, type: 3}
+  economyDatabase: {fileID: 100014}
+  transactionManager: {fileID: 100012}
+--- !u!114 &100009
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000e, type: 3}
+  treasureRewardData: {fileID: 11400000, guid: faa00000000000000000000000000009, type: 2}
+  economyDatabase: {fileID: 100014}
+  transactionManager: {fileID: 100012}
+--- !u!114 &100010
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000f, type: 3}
+  dailyRewardConfig: {fileID: 11400000, guid: faa00000000000000000000000000009, type: 2}
+  economyDatabase: {fileID: 100014}
+  transactionManager: {fileID: 100012}
+--- !u!114 &100011
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000010, type: 3}
+  questRewardCatalog: {fileID: 11400000, guid: faa00000000000000000000000000009, type: 2}
+  economyDatabase: {fileID: 100014}
+  transactionManager: {fileID: 100012}
+--- !u!114 &100012
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000012, type: 3}
+  historyStore: {fileID: 100013}
+--- !u!114 &100013
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000014, type: 3}
+--- !u!114 &100014
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000016, type: 3}
+  repository: {fileID: 100015}
+--- !u!114 &100015
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: fa000000000000000000000000000017, type: 3}

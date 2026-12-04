@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9000000000000000000000000000015, type: 3}
+  m_Name: Skin_SolarAegis
+  skinId: skin_solar_aegis
+  skinName: Solar Aegis Sovereign
+  targetSlot: 1
+  rarity: 4
+  unlockRequirement: Defeat Final Boss in Abyssal Sanctum or Unlock via Cosmetic Wardrobe
+  unlockCostGold: 900
+  tintColor: {r: 0.96, g: 0.75, b: 0.2, a: 1}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000001, type: 3}
+  m_Name: MonsterData_FinalBossAbyssal
+  monsterId: abyssal_sovereign
+  monsterName: Malakor, Abyssal Sovereign
+  monsterType: 3
+  monsterLevel: 25
+  monsterPrefab: {fileID: 100001, guid: f7a0000000000000000000000000000d, type: 3}
+  animatorController: {fileID: 9100000, guid: f7a00000000000000000000000000009, type: 2}
+  lootTable: {fileID: 11400000, guid: f7a00000000000000000000000000006, type: 2}
+  bossPhaseData: {fileID: 11400000, guid: f7a00000000000000000000000000007, type: 2}
+  maxHp: 3400
+  attack: 162
+  defense: 132
+  movementSpeed: 3.9
+  detectionRange: 17.5
+  attackRange: 3.8
+  attackCooldown: 2.05

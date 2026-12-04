@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000006, type: 3}
+  m_Name: BossPhase_AbyssalSovereign
+  isFinalBoss: 1
+  enrageHpPercent: 20
+  enrageDamageMultiplier: 1.25
+  enrageSpeedMultiplier: 1.2
+  introDurationSeconds: 1.2
+  phases:
+  - phaseName: 'Phase 1: Sovereign Edge'
+    phaseNumber: 1
+    triggerHpPercent: 100
+    damageMultiplier: 1
+    speedMultiplier: 1
+    cooldownMultiplier: 1
+    activateDefensiveShield: 0
+    transitionInvulnerableSeconds: 0
+    phaseAbilityName: Abyssal Cleave
+  - phaseName: 'Phase 2: Arcane Dominion'
+    phaseNumber: 2
+    triggerHpPercent: 65
+    damageMultiplier: 1.2
+    speedMultiplier: 1.15
+    cooldownMultiplier: 0.85
+    activateDefensiveShield: 1
+    transitionInvulnerableSeconds: 1.2
+    phaseAbilityName: Void Spear Barrage
+  - phaseName: 'Phase 3: Abyssal Cataclysm'
+    phaseNumber: 3
+    triggerHpPercent: 30
+    damageMultiplier: 1.42
+    speedMultiplier: 1.3
+    cooldownMultiplier: 0.72
+    activateDefensiveShield: 1
+    transitionInvulnerableSeconds: 1.35
+    phaseAbilityName: Sovereign Judgment Nova

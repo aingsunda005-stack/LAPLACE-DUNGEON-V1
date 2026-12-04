@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 65000001}
+  - component: {fileID: 11400001}
+  - component: {fileID: 11400002}
+  m_Layer: 0
+  m_Name: Door_Stone
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_GameObject: {fileID: 100000}
+--- !u!65 &65000001
+BoxCollider:
+  m_GameObject: {fileID: 100000}
+  m_IsTrigger: 0
+  m_Size: {x: 2.6, y: 3.2, z: 0.4}
+  m_Center: {x: 0, y: 1.6, z: 0}
+--- !u!114 &11400001
+MonoBehaviour:
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000008, type: 3}
+  doorId: door_stone
+  doorType: 1
+  startsLocked: 0
+  requiresKey: 0
+  blockingCollider: {fileID: 65000001}
+--- !u!114 &11400002
+MonoBehaviour:
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000009, type: 3}
+  doorController: {fileID: 11400001}
+  interactDistance: 3.2

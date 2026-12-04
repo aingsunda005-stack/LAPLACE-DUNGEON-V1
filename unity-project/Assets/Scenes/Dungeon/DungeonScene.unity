@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_SceneGUID: 5a600000000000000000000000000001
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 1
+  m_FogColor: {r: 0.04, g: 0.05, b: 0.09, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.028
+  m_AmbientMode: 3
+  m_AmbientSkyColor: {r: 0.11, g: 0.13, b: 0.21, a: 1}
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+--- !u!1 &100001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 100002}
+  - component: {fileID: 100003}
+  - component: {fileID: 100004}
+  - component: {fileID: 100005}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_IsActive: 1
+--- !u!4 &100002
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0.24, y: 0, z: 0, w: 0.97}
+  m_LocalPosition: {x: 0, y: 5.5, z: -7.5}
+--- !u!20 &100003
+Camera:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.04, g: 0.05, b: 0.09, a: 1}
+  field of view: 58
+--- !u!81 &100004
+AudioListener:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+--- !u!114 &100005
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+--- !u!1 &200001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 200002}
+  - component: {fileID: 200003}
+  - component: {fileID: 200004}
+  - component: {fileID: 200005}
+  - component: {fileID: 200006}
+  m_Layer: 0
+  m_Name: WorldSystemRoot
+  m_IsActive: 1
+--- !u!4 &200002
+Transform:
+  m_GameObject: {fileID: 200001}
+--- !u!114 &200003
+MonoBehaviour:
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000002, type: 3}
+--- !u!114 &200004
+MonoBehaviour:
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000004, type: 3}
+--- !u!114 &200005
+MonoBehaviour:
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000026, type: 3}
+--- !u!114 &200006
+MonoBehaviour:
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000001, type: 3}
+  defaultDungeonId: crimson_crypt
+  dungeonCatalog:
+  - {fileID: 11400000, guid: 5a600000000000000000000000000002, type: 2}
+  - {fileID: 11400000, guid: 5a600000000000000000000000000003, type: 2}
+  dungeonManager: {fileID: 200003}
+  roomManager: {fileID: 200004}
+  saveManager: {fileID: 200005}
+--- !u!1 &300001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 300002}
+  - component: {fileID: 300003}
+  - component: {fileID: 300004}
+  - component: {fileID: 300005}
+  m_Layer: 0
+  m_Name: EnvironmentAndMiniMap
+  m_IsActive: 1
+--- !u!4 &300002
+Transform:
+  m_GameObject: {fileID: 300001}
+--- !u!114 &300003
+MonoBehaviour:
+  m_GameObject: {fileID: 300001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000020, type: 3}
+--- !u!114 &300004
+MonoBehaviour:
+  m_GameObject: {fileID: 300001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000021, type: 3}
+--- !u!114 &300005
+MonoBehaviour:
+  m_GameObject: {fileID: 300001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5a500000000000000000000000000023, type: 3}

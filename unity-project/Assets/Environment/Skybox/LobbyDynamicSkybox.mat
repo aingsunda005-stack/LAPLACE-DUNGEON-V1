@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  m_ObjectHideFlags: 0
+  m_Name: LobbyDynamicSkybox
+  m_Shader: {fileID: 104, guid: 0000000000000000f000000000000000, type: 0}
+  m_SavedProperties:
+    m_Floats:
+    - _AtmosphereThickness: 0.85
+    - _Exposure: 0.95
+    - _Rotation: 0
+    - _SunSize: 0.03
+    m_Colors:
+    - _GroundColor: {r: 0.035, g: 0.05, b: 0.09, a: 1}
+    - _SkyTint: {r: 0.08, g: 0.16, b: 0.34, a: 1}

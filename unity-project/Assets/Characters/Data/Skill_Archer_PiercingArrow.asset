@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: Skill_Archer_PiercingArrow
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000003, type: 3}
+  skillId: archer_piercing_arrow
+  skillName: Piercing Arrow
+  skillDescription: Charges a penetrating rail-bolt with elevated critical chance.
+  animationTrigger: Skill2
+  usesMagicScaling: 0
+  resourceType: 0
+  cooldownSeconds: 7.5
+  manaCost: 36
+  staminaCost: 12
+  baseDamageValue: 235
+  attackScalingMultiplier: 1.75
+  skillRange: 20
+  skillLevel: 1
+  unlockRequiredCharacterLevel: 1

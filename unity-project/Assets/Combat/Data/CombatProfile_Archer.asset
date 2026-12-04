@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6000000000000000000000000000001, type: 3}
+  m_Name: CombatProfile_Archer
+  m_EditorClassIdentifier: 
+  classId: archer
+  usesMagicBasicAttack: 0
+  isRangedBasicAttack: 1
+  basicHitEffect: 2
+  basicAttackRange: 16
+  basicAttackArcDegrees: 65
+  basicAttackBaseDamage: 46
+  comboWindowSeconds: 0.85
+  comboSteps:
+  - stepName: Quick Shot 1
+    animatorTrigger: Combo1
+    damageMultiplier: 1
+    durationSeconds: 0.3
+    bonusRange: 0
+    knockbackForce: 0.8
+    isFinisher: 0
+  - stepName: Quick Shot 2
+    animatorTrigger: Combo2
+    damageMultiplier: 1.14
+    durationSeconds: 0.32
+    bonusRange: 1
+    knockbackForce: 1
+    isFinisher: 0
+  - stepName: Charged Arrow
+    animatorTrigger: Combo3
+    damageMultiplier: 1.68
+    durationSeconds: 0.48
+    bonusRange: 2
+    knockbackForce: 3.2
+    isFinisher: 1
+  heavyAttackName: Rail-Bolt Snipe
+  heavyDamageMultiplier: 2.1
+  heavyStaminaCost: 22
+  heavyCooldownSeconds: 3.2
+  heavyChargeDuration: 0.45
+  heavyCausesGuardBreak: 1
+  heavyKnockbackForce: 3.8
+  dodgeDistance: 4.6
+  dodgeDuration: 0.3
+  dodgeInvulnerableSeconds: 0.24
+  dodgeStaminaCost: 18
+  dodgeCooldownSeconds: 1
+  allowDodgeAttackCancel: 1
+  blockDamageReduction: 0.55
+  blockStaminaDrainPerSecond: 6
+  blockHitStaminaCost: 18
+  superiorGuardProfile: 0

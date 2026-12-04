@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6000000000000000000000000000001, type: 3}
+  m_Name: CombatProfile_Warrior
+  m_EditorClassIdentifier: 
+  classId: warrior
+  usesMagicBasicAttack: 0
+  isRangedBasicAttack: 0
+  basicHitEffect: 0
+  basicAttackRange: 3.1
+  basicAttackArcDegrees: 115
+  basicAttackBaseDamage: 46
+  comboWindowSeconds: 0.85
+  comboSteps:
+  - stepName: Slash 1
+    animatorTrigger: Combo1
+    damageMultiplier: 1
+    durationSeconds: 0.38
+    bonusRange: 0
+    knockbackForce: 1.2
+    isFinisher: 0
+  - stepName: Slash 2
+    animatorTrigger: Combo2
+    damageMultiplier: 1.18
+    durationSeconds: 0.4
+    bonusRange: 0.25
+    knockbackForce: 1.6
+    isFinisher: 0
+  - stepName: Heavy Finisher
+    animatorTrigger: Combo3
+    damageMultiplier: 1.65
+    durationSeconds: 0.56
+    bonusRange: 0.65
+    knockbackForce: 3.8
+    isFinisher: 1
+  heavyAttackName: Crushing Cleave
+  heavyDamageMultiplier: 2.15
+  heavyStaminaCost: 26
+  heavyCooldownSeconds: 3.5
+  heavyChargeDuration: 0.48
+  heavyCausesGuardBreak: 1
+  heavyKnockbackForce: 4.5
+  dodgeDistance: 3.8
+  dodgeDuration: 0.34
+  dodgeInvulnerableSeconds: 0.24
+  dodgeStaminaCost: 22
+  dodgeCooldownSeconds: 1.1
+  allowDodgeAttackCancel: 1
+  blockDamageReduction: 0.8
+  blockStaminaDrainPerSecond: 4
+  blockHitStaminaCost: 12
+  superiorGuardProfile: 1

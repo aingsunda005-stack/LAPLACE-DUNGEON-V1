@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterCatalogData
+  m_Script: {fileID: 11500000, guid: e5000000000000000000000000000014, type: 3}
+  characters:
+  - characterId: vanguard_01
+    displayName: Vanguard-01
+    roleTitle: Assault Recon
+    biography: Balanced tactical frame equipped for rapid drop insertions.
+    previewPrefab: {fileID: 100000, guid: e6000000000000000000000000000002, type: 3}
+    supportsWeaponIdle: 1
+    signatureWeaponName: LX-47 Carbine
+  - characterId: spectre_07
+    displayName: Spectre-07
+    roleTitle: Long-Range Marksman
+    biography: Lightweight stealth chassis tuned for high-altitude reconnaissance.
+    previewPrefab: {fileID: 100000, guid: e6000000000000000000000000000003, type: 3}
+    supportsWeaponIdle: 1
+    signatureWeaponName: VX-9 Marksman
+  - characterId: aegis_04
+    displayName: Aegis-04
+    roleTitle: Heavy Breacher
+    biography: Reinforced ballistic plate operator engineered for squad anchor support.
+    previewPrefab: {fileID: 100000, guid: e6000000000000000000000000000004, type: 3}
+    supportsWeaponIdle: 1
+    signatureWeaponName: SG-12 Tactical

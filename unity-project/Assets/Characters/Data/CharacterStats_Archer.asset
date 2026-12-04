@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterStats_Archer
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000002, type: 3}
+  baseMaxHP: 1020
+  baseMaxMana: 270
+  baseMaxStamina: 130
+  basePhysicalAttack: 142
+  baseMagicAttack: 52
+  baseDefense: 72
+  baseCriticalRate: 32
+  baseCriticalDamage: 175
+  baseMovementSpeed: 6.1
+  baseAttackSpeed: 1.25
+  hpRegenPerSecond: 6
+  manaRegenPerSecond: 10
+  staminaRegenPerSecond: 25
+  staminaRegenDelaySeconds: 0.85
+  hpPerLevel: 96
+  manaPerLevel: 18
+  staminaPerLevel: 4
+  physicalAttackPerLevel: 14
+  magicAttackPerLevel: 4
+  defensePerLevel: 6.5
+  critRatePerLevel: 0.55

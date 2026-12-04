@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000001, type: 3}
+  m_Name: MonsterData_ArcaneAcolyte
+  monsterId: arcane_acolyte
+  monsterName: Arcane Crypt Acolyte
+  monsterType: 0
+  monsterLevel: 7
+  animatorController: {fileID: 9100000, guid: f7a00000000000000000000000000008, type: 2}
+  maxHp: 390
+  attack: 82
+  defense: 34
+  movementSpeed: 3.4
+  detectionRange: 11.5
+  attackRange: 8.2
+  attackCooldown: 2.35

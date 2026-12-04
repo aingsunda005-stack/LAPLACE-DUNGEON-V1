@@ -1,0 +1,9 @@
+{
+  "ugsProjectId": "YOUR_UNITY_CLOUD_PROJECT_ID",
+  "ugsEnvironmentName": "production",
+  "enableLobby": true,
+  "enableRelay": true,
+  "dedicatedServerEndpoint": "",
+  "dedicatedServerPort": 7777,
+  "notes": "Copy to UgsServiceConfig.local.json locally. Never commit private keys or server tokens."
+}

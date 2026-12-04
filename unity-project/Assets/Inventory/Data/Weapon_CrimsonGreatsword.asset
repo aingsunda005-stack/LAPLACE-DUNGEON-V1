@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9000000000000000000000000000005, type: 3}
+  m_Name: Weapon_CrimsonGreatsword
+  itemId: wpn_crimson_greatsword
+  itemName: Crimson Sovereign Greatsword
+  description: Heavy tempered greatsword etched with Abyssal fire runes for Warrior vanguards.
+  category: 0
+  rarity: 3
+  maxStack: 1
+  requiredLevel: 10
+  sellValueGold: 680
+  allowedClasses:
+  - warrior
+  weaponType: 1
+  element: 1
+  attackPower: 145
+  criticalChance: 0.14
+  criticalDamage: 0.35
+  attackSpeed: 0.94

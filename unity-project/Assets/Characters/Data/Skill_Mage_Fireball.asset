@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: Skill_Mage_Fireball
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000003, type: 3}
+  skillId: mage_fireball
+  skillName: Fireball
+  skillDescription: Launches an explosive solar orb dealing heavy Magic Attack.
+  animationTrigger: Skill1
+  usesMagicScaling: 1
+  resourceType: 0
+  cooldownSeconds: 4.5
+  manaCost: 42
+  staminaCost: 0
+  baseDamageValue: 215
+  attackScalingMultiplier: 1.6
+  skillRange: 14
+  skillLevel: 1
+  unlockRequiredCharacterLevel: 1

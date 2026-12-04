@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterStats_Rogue
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000002, type: 3}
+  baseMaxHP: 980
+  baseMaxMana: 230
+  baseMaxStamina: 150
+  basePhysicalAttack: 152
+  baseMagicAttack: 42
+  baseDefense: 58
+  baseCriticalRate: 28
+  baseCriticalDamage: 215
+  baseMovementSpeed: 6.8
+  baseAttackSpeed: 1.38
+  hpRegenPerSecond: 6
+  manaRegenPerSecond: 11
+  staminaRegenPerSecond: 29
+  staminaRegenDelaySeconds: 0.85
+  hpPerLevel: 92
+  manaPerLevel: 15
+  staminaPerLevel: 5
+  physicalAttackPerLevel: 15
+  magicAttackPerLevel: 4
+  defensePerLevel: 5.5
+  critRatePerLevel: 0.45

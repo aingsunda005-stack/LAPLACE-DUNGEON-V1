@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9000000000000000000000000000005, type: 3}
+  m_Name: Armor_ValiantCuirass
+  itemId: arm_valiant_cuirass
+  itemName: Valiant Bastion Cuirass
+  description: Layered titanium cuirass engineered for frontline dungeon encounters.
+  category: 1
+  rarity: 3
+  maxStack: 1
+  requiredLevel: 8
+  sellValueGold: 420
+  armorSlot: 0
+  defense: 88
+  hpBonus: 360
+  manaBonus: 40
+  staminaBonus: 25
+  criticalResistance: 0.09
+  movementSpeedBonus: 0.04

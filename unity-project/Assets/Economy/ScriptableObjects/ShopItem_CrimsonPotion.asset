@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000b, type: 3}
+  m_Name: ShopItem_CrimsonPotion
+  shopItemId: shop_gen_crimson_potion
+  linkedItemDefinition: {fileID: 0}
+  itemId: con_crimson_potion
+  displayName: Crimson Vitality Flask
+  maxStack: 99
+  currencyType: 0
+  buyPrice: 60
+  sellPrice: 25
+  isSellable: 1
+  stockLimit: -1
+  requiredLevel: 1
+  isCosmeticSkin: 0
+  skinId: 

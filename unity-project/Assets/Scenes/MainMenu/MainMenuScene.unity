@@ -1,0 +1,370 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_SceneGUID: c3000000000000000000000000000003
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_AmbientMode: 3
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+--- !u!1 &100001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 100002}
+  - component: {fileID: 100003}
+  - component: {fileID: 100004}
+  - component: {fileID: 100005}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_IsActive: 1
+--- !u!4 &100002
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: -8}
+--- !u!20 &100003
+Camera:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.059, g: 0.09, b: 0.165, a: 1}
+--- !u!81 &100004
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+--- !u!114 &100005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_RenderPostProcessing: 0
+--- !u!1 &150001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 150002}
+  - component: {fileID: 150003}
+  - component: {fileID: 150004}
+  m_Layer: 0
+  m_Name: Directional Light
+  m_IsActive: 1
+--- !u!4 &150002
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 150001}
+  m_LocalRotation: {x: 0.408, y: -0.234, z: 0.109, w: 0.875}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
+--- !u!108 &150003
+Light:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 150001}
+  m_Enabled: 1
+  m_Type: 1
+  m_Color: {r: 1, g: 0.96, b: 0.9, a: 1}
+  m_Intensity: 1.1
+  m_Shadows:
+    m_Type: 2
+--- !u!114 &150004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 150001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+--- !u!1 &200001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 200002}
+  - component: {fileID: 200003}
+  - component: {fileID: 200004}
+  - component: {fileID: 200005}
+  m_Layer: 5
+  m_Name: MainMenuCanvas
+  m_IsActive: 1
+--- !u!224 &200002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_Children:
+  - {fileID: 210002}
+  - {fileID: 220002}
+  - {fileID: 230002}
+  - {fileID: 240002}
+  - {fileID: 250002}
+  - {fileID: 260002}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!223 &200003
+Canvas:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_RenderMode: 0
+--- !u!114 &200004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_UiScaleMode: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+--- !u!114 &200005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+--- !u!1 &210001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 210002}
+  - component: {fileID: 210003}
+  - component: {fileID: 210004}
+  m_Layer: 5
+  m_Name: LowButton
+  m_IsActive: 1
+--- !u!224 &210002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 210001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: -240, y: -40}
+  m_SizeDelta: {x: 200, y: 72}
+--- !u!114 &210003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 210001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+--- !u!114 &210004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 210001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_TargetGraphic: {fileID: 210003}
+--- !u!1 &220001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 220002}
+  - component: {fileID: 220003}
+  - component: {fileID: 220004}
+  m_Layer: 5
+  m_Name: MediumButton
+  m_IsActive: 1
+--- !u!224 &220002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 220001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: 0, y: -40}
+  m_SizeDelta: {x: 200, y: 72}
+--- !u!114 &220003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 220001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+--- !u!114 &220004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 220001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_TargetGraphic: {fileID: 220003}
+--- !u!1 &230001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 230002}
+  - component: {fileID: 230003}
+  - component: {fileID: 230004}
+  m_Layer: 5
+  m_Name: HighButton
+  m_IsActive: 1
+--- !u!224 &230002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 230001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: 240, y: -40}
+  m_SizeDelta: {x: 200, y: 72}
+--- !u!114 &230003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 230001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+--- !u!114 &230004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 230001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_TargetGraphic: {fileID: 230003}
+--- !u!1 &240001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 240002}
+  - component: {fileID: 240003}
+  - component: {fileID: 240004}
+  m_Layer: 5
+  m_Name: ActivePresetText
+  m_IsActive: 1
+--- !u!224 &240002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 240001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: 0, y: 80}
+  m_SizeDelta: {x: 720, y: 48}
+--- !u!222 &240003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 240001}
+--- !u!114 &240004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 240001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Text: 'Grafis Aktif: MEDIUM'
+  m_FontData:
+    m_FontSize: 32
+    m_Alignment: 4
+--- !u!1 &250001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 250002}
+  - component: {fileID: 250003}
+  - component: {fileID: 250004}
+  m_Layer: 5
+  m_Name: PresetDetailsText
+  m_IsActive: 1
+--- !u!224 &250002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 250001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: 0, y: -140}
+  m_SizeDelta: {x: 1100, y: 48}
+--- !u!222 &250003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 250001}
+--- !u!114 &250004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 250001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Text: 'Render Scale: 0.85 | Shadow: 45m | AA: 2x MSAA'
+  m_FontData:
+    m_FontSize: 22
+    m_Alignment: 4
+--- !u!1 &260001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 260002}
+  - component: {fileID: 260003}
+  - component: {fileID: 260004}
+  m_Layer: 5
+  m_Name: HeaderTitle
+  m_IsActive: 1
+--- !u!224 &260002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 260001}
+  m_Father: {fileID: 200002}
+  m_AnchoredPosition: {x: 0, y: 210}
+  m_SizeDelta: {x: 900, y: 64}
+--- !u!222 &260003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 260001}
+--- !u!114 &260004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 260001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Text: LAPLACE — MAIN MENU (STAGE 1)
+  m_FontData:
+    m_FontSize: 40
+    m_Alignment: 4
+--- !u!1 &300001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 300002}
+  - component: {fileID: 300003}
+  m_Layer: 0
+  m_Name: QualityController
+  m_IsActive: 1
+--- !u!4 &300002
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 300001}
+--- !u!114 &300003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 300001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a1000000000000000000000000000011, type: 3}
+  lowButton: {fileID: 210004}
+  mediumButton: {fileID: 220004}
+  highButton: {fileID: 230004}
+  activePresetText: {fileID: 240004}
+  presetDetailsText: {fileID: 250004}
+--- !u!1 &400001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 400002}
+  - component: {fileID: 400003}
+  - component: {fileID: 400004}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_IsActive: 1
+--- !u!4 &400002
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 400001}
+--- !u!114 &400003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 400001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+--- !u!114 &400004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 400001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: b2000000000000000000000000000005, type: 3}

@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterAnimationData_Mage
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000005, type: 3}
+  animatorController: {fileID: 9100000, guid: f2000000000000000000000000000002, type: 2}
+  walkSpeedThreshold: 1.8
+  runSpeedThreshold: 4.6
+  sprintSpeedThreshold: 7.2
+  locomotionDampTime: 0.1
+  stateCrossFadeSeconds: 0.12

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000001, type: 3}
+  m_Name: MonsterData_CryptGhoul
+  monsterId: crimson_ghoul
+  monsterName: Crypt Ghoul Stalker
+  monsterType: 0
+  monsterLevel: 6
+  monsterPrefab: {fileID: 100001, guid: f7a0000000000000000000000000000a, type: 3}
+  animatorController: {fileID: 9100000, guid: f7a00000000000000000000000000008, type: 2}
+  maxHp: 460
+  attack: 68
+  defense: 42
+  movementSpeed: 4.1
+  detectionRange: 9
+  attackRange: 2.35
+  attackCooldown: 1.85

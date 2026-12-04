@@ -1,0 +1,556 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Primary player account document stored at users/{uid}, isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "description": "Unique immutable 10-digit numeric Player ID (e.g. 1000012458).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique account username.",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\.]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Display nickname shown across profile and UI.",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email address.",
+          "maxLength": 254
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "HTTPS URL from Firebase Storage or empty when using preset avatar.",
+          "maxLength": 512
+        },
+        "avatarPresetId": {
+          "type": "string",
+          "description": "Built-in avatar preset identifier.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountLevel": {
+          "type": "integer",
+          "description": "Backend-validated account level starting at 1."
+        },
+        "accountExp": {
+          "type": "integer",
+          "description": "Current level EXP progress starting at 0."
+        },
+        "totalExp": {
+          "type": "integer",
+          "description": "Lifetime accumulated EXP starting at 0."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Verified status synchronized from Firebase Auth token."
+        },
+        "registrationDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "username",
+        "nickname",
+        "email",
+        "avatarUrl",
+        "avatarPresetId",
+        "accountLevel",
+        "accountExp",
+        "totalExp",
+        "emailVerified",
+        "registrationDate",
+        "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Uniqueness reservation document keyed by lowercase username.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\.]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "NicknameClaim": {
+      "title": "NicknameClaim",
+      "description": "Uniqueness reservation document keyed by lowercase nickname.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "nickname", "createdAt"]
+    },
+    "PlayerIdClaim": {
+      "title": "PlayerIdClaim",
+      "description": "Immutable uniqueness reservation document keyed by 10-digit Player ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "createdAt"]
+    },
+    "CharacterLoadoutState": {
+      "title": "CharacterLoadoutState",
+      "description": "Active selected RPG character class synced with the player account and 3D Lobby.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "selectedCharacterId": {
+          "type": "string",
+          "enum": ["warrior", "mage", "archer", "rogue"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "selectedCharacterId", "updatedAt"]
+    },
+    "CharacterProgression": {
+      "title": "CharacterProgression",
+      "description": "Server-validated level and EXP state per RPG character class.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["warrior", "mage", "archer", "rogue"]
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current character level starting at 1."
+        },
+        "exp": {
+          "type": "integer",
+          "description": "Current level EXP progress."
+        },
+        "totalExp": {
+          "type": "integer",
+          "description": "Lifetime accumulated character EXP."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "characterId", "level", "exp", "totalExp", "updatedAt"]
+    },
+    "DungeonProgress": {
+      "title": "DungeonProgress",
+      "description": "Owner-isolated Stage 5 dungeon exploration, room discovery, checkpoint, secret, and one-time chest state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "dungeonId": {
+          "type": "string",
+          "enum": ["crimson_crypt", "sunken_sanctum"]
+        },
+        "currentRoomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastCheckpointId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "discoveredRoomIds": {
+          "type": "array",
+          "description": "Discovered dungeon room IDs (bounded <= 32)."
+        },
+        "openedChestIds": {
+          "type": "array",
+          "description": "One-time opened treasure chest IDs (bounded <= 32, monotonic)."
+        },
+        "discoveredSecretRoomIds": {
+          "type": "array",
+          "description": "Discovered hidden secret room IDs (bounded <= 16)."
+        },
+        "unlockedDoorIds": {
+          "type": "array",
+          "description": "Unlocked dungeon door IDs (bounded <= 32)."
+        },
+        "collectedKeys": {
+          "type": "integer",
+          "description": "Dungeon keys currently held (0..16)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the dungeon exit has been reached."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "dungeonId",
+        "currentRoomId",
+        "lastCheckpointId",
+        "discoveredRoomIds",
+        "openedChestIds",
+        "discoveredSecretRoomIds",
+        "unlockedDoorIds",
+        "collectedKeys",
+        "completed",
+        "updatedAt"
+      ]
+    },
+    "InventoryLoadout": {
+      "title": "InventoryLoadout",
+      "description": "Owner-isolated Stage 9 cosmetic skin selections, item lock/favorite flags, and UI preferences (users/{userId}/inventoryLoadout/active).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["warrior", "mage", "archer", "rogue"]
+        },
+        "maxAccessorySlots": {
+          "type": "integer",
+          "description": "Configured accessory slot limit between 2 and 5."
+        },
+        "lockedItemIds": {
+          "type": "array",
+          "description": "Locked item instance IDs protected from accidental discard (bounded <= 32)."
+        },
+        "favoriteItemIds": {
+          "type": "array",
+          "description": "Favorited item instance IDs pinned in Inventory UI (bounded <= 32)."
+        },
+        "appliedWeaponSkinId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "appliedArmorSkinId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "characterId",
+        "maxAccessorySlots",
+        "lockedItemIds",
+        "favoriteItemIds",
+        "appliedWeaponSkinId",
+        "appliedArmorSkinId",
+        "updatedAt"
+      ]
+    },
+    "InventoryLedger": {
+      "title": "InventoryLedger",
+      "description": "Server-authoritative Stage 9 gold, bag capacity, equipment upgrade levels, and item ownership ledger (users/{userId}/inventoryLedger/summary).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Authoritative gold balance initialized at 1850 and mutated only by server transactions."
+        },
+        "capacity": {
+          "type": "integer",
+          "description": "Inventory capacity between 24 and 64 slots."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Tracked item instance count."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "gold", "capacity", "itemCount", "updatedAt"]
+    },
+    "EconomyWallet": {
+      "title": "EconomyWallet",
+      "description": "Server-authoritative Stage 10 separate Gold and Diamond balances (users/{userId}/economyWallet/summary).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Primary currency balance initialized at 1850 and mutated only by backend transactions."
+        },
+        "diamond": {
+          "type": "integer",
+          "description": "Premium currency balance initialized at 120 and mutated only by backend transactions."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "gold", "diamond", "updatedAt"]
+    },
+    "DailyRewardProgress": {
+      "title": "DailyRewardProgress",
+      "description": "Server-clock UTC daily reward streak & cycle progress (users/{userId}/dailyRewardProgress/active).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "playerId": { "type": "string" },
+        "currentStreakDay": { "type": "integer" },
+        "completedCycles": { "type": "integer" },
+        "lastClaimUtcDay": { "type": "string" },
+        "claimedDaysInCycle": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerId", "currentStreakDay", "completedCycles", "lastClaimUtcDay", "claimedDaysInCycle", "updatedAt"]
+    },
+    "TreasureClaim": {
+      "title": "TreasureClaim",
+      "description": "Immutable one-time treasure chest claim guard (users/{userId}/treasureClaims/{claimId}).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "playerId": { "type": "string" },
+        "chestKey": { "type": "string" },
+        "tier": { "type": "string" },
+        "goldReward": { "type": "integer" },
+        "diamondReward": { "type": "integer" },
+        "claimedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "playerId", "chestKey", "tier", "goldReward", "diamondReward", "claimedAt"]
+    },
+    "TransactionHistoryRecord": {
+      "title": "TransactionHistoryRecord",
+      "description": "Immutable Stage 10 audit ledger for Buy, Sell, TreasureReward, DailyReward, QuestReward, DungeonReward, and CurrencyAdjustment.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string" },
+        "uid": { "type": "string" },
+        "playerId": { "type": "string" },
+        "transactionType": {
+          "type": "string",
+          "enum": ["Buy", "Sell", "TreasureReward", "DailyReward", "QuestReward", "DungeonReward", "CurrencyAdjustment"]
+        },
+        "currencyType": {
+          "type": "string",
+          "enum": ["gold", "diamond"]
+        },
+        "amount": { "type": "integer" },
+        "previousBalance": { "type": "integer" },
+        "newBalance": { "type": "integer" },
+        "itemId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "uid", "playerId", "transactionType", "currencyType", "amount", "previousBalance", "newBalance", "itemId", "quantity", "status", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-isolated player account profile, level, and verification state."
+    },
+    "/users/{userId}/characterState/{docId}": {
+      "schema": { "$ref": "#/entities/CharacterLoadoutState" },
+      "description": "Active character selection document (docId = active) bound to playerId."
+    },
+    "/users/{userId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/CharacterProgression" },
+      "description": "Per-class character level & backend-validated EXP records."
+    },
+    "/users/{userId}/dungeonProgress/{dungeonId}": {
+      "schema": { "$ref": "#/entities/DungeonProgress" },
+      "description": "Per-dungeon exploration progress, checkpoints, secrets, and one-time opened chests."
+    },
+    "/users/{userId}/inventoryLoadout/{docId}": {
+      "schema": { "$ref": "#/entities/InventoryLoadout" },
+      "description": "Owner-isolated Stage 9 UI lock/favorite state and applied cosmetic skins (docId = active)."
+    },
+    "/users/{userId}/inventoryLedger/{docId}": {
+      "schema": { "$ref": "#/entities/InventoryLedger" },
+      "description": "Server-authoritative Stage 9 gold, capacity, and item ownership ledger (docId = summary)."
+    },
+    "/users/{userId}/economyWallet/{docId}": {
+      "schema": { "$ref": "#/entities/EconomyWallet" },
+      "description": "Server-authoritative Stage 10 Gold & Diamond currency wallet (docId = summary)."
+    },
+    "/users/{userId}/dailyRewardProgress/{docId}": {
+      "schema": { "$ref": "#/entities/DailyRewardProgress" },
+      "description": "Server-clock UTC 7-day daily reward calendar progress (docId = active)."
+    },
+    "/users/{userId}/treasureClaims/{claimId}": {
+      "schema": { "$ref": "#/entities/TreasureClaim" },
+      "description": "One-time treasure chest claim records."
+    },
+    "/users/{userId}/shopTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionHistoryRecord" },
+      "description": "Immutable NPC shop Buy/Sell transaction records."
+    },
+    "/users/{userId}/transactionHistory/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionHistoryRecord" },
+      "description": "Immutable economy currency & reward audit trail."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Uniqueness lock for account usernames (no PII stored)."
+    },
+    "/nicknames/{nicknameLower}": {
+      "schema": { "$ref": "#/entities/NicknameClaim" },
+      "description": "Uniqueness lock for display nicknames (no PII stored)."
+    },
+    "/playerIds/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerIdClaim" },
+      "description": "Immutable uniqueness lock for 10-digit Player IDs."
+    }
+  }
+}
+

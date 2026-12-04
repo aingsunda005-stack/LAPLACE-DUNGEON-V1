@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Name: CharacterStats_Warrior
+  m_Script: {fileID: 11500000, guid: f1000000000000000000000000000002, type: 3}
+  baseMaxHP: 1400
+  baseMaxMana: 180
+  baseMaxStamina: 120
+  basePhysicalAttack: 145
+  baseMagicAttack: 35
+  baseDefense: 115
+  baseCriticalRate: 14
+  baseCriticalDamage: 155
+  baseMovementSpeed: 5.4
+  baseAttackSpeed: 1
+  hpRegenPerSecond: 8
+  manaRegenPerSecond: 6
+  staminaRegenPerSecond: 22
+  staminaRegenDelaySeconds: 0.85
+  hpPerLevel: 135
+  manaPerLevel: 12
+  staminaPerLevel: 4
+  physicalAttackPerLevel: 14
+  magicAttackPerLevel: 3
+  defensePerLevel: 11
+  critRatePerLevel: 0.25

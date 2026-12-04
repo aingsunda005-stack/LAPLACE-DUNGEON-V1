@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000a, type: 3}
+  m_Name: ShopData_DungeonSafeMerchant
+  npcId: npc_material_garrick
+  npcName: Garrick, Crypt Peddler
+  merchantType: 4
+  placement: 1
+  npcDialogue: Found my lantern inside the Safe Room just in time. Need Forge Stones before facing the Boss?
+  isAvailable: 1
+  listings:
+  - {fileID: 11400000, guid: faa00000000000000000000000000004, type: 2}

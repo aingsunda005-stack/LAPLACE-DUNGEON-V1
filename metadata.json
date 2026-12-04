@@ -1,0 +1,6 @@
+{
+  "name": "Laplace Unity Android Studio — Stage 1 Setup",
+  "description": "Unity C# Android URP project setup studio featuring complete modular source files, interactive boot and graphics quality simulator, and GitHub-ready ZIP export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

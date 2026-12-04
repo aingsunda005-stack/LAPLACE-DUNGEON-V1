@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa00000000000000000000000000000a, type: 3}
+  m_Name: ShopData_PremiumSkins
+  npcId: npc_premium_vespera
+  npcName: Vespera, Royal Envoy
+  merchantType: 5
+  placement: 0
+  npcDialogue: Astral Diamonds unlock Sovereign relics, Protection Bundles, and exclusive Prestige Transmogs.
+  isAvailable: 1
+  listings:
+  - {fileID: 11400000, guid: faa00000000000000000000000000005, type: 2}

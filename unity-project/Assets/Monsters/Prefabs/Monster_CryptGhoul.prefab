@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Name: Monster_CryptGhoul
+  m_TagString: Enemy
+  m_IsActive: 1
+  m_Component:
+  - component: {fileID: 100002}
+  - component: {fileID: 100003}
+  - component: {fileID: 100004}
+  - component: {fileID: 100005}
+--- !u!4 &100002
+Transform:
+  m_GameObject: {fileID: 100001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!195 &100003
+NavMeshAgent:
+  m_GameObject: {fileID: 100001}
+  m_Speed: 4.1
+  m_AngularSpeed: 420
+  m_StoppingDistance: 1.9
+  m_Radius: 0.48
+  m_Height: 1.9
+--- !u!114 &100004
+MonoBehaviour:
+  m_GameObject: {fileID: 100001}
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000008, type: 3}
+  monsterData: {fileID: 11400000, guid: f7a00000000000000000000000000001, type: 2}
+--- !u!205 &100005
+LODGroup:
+  m_GameObject: {fileID: 100001}
+  m_FadeMode: 0

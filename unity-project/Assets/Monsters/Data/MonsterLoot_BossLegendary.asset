@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7000000000000000000000000000004, type: 3}
+  m_Name: MonsterLoot_BossLegendary
+  expReward: 1650
+  minGold: 420
+  maxGold: 600
+  requireServerVerificationForRareDrops: 1
+  entries:
+  - itemId: sovereign_crown_shard
+    itemName: Abyssal Crown Fragment
+    rarity: 3
+    dropChance: 1
+    minQuantity: 2
+    maxQuantity: 3
+  - itemId: malakor_runeblade
+    itemName: Runeblade of the Sovereign
+    rarity: 4
+    dropChance: 0.75
+    minQuantity: 1
+    maxQuantity: 1
